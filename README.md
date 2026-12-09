@@ -12,6 +12,7 @@ approved.
 
 ```
 partials/    head, skiplinks, header, globalmenu, footer, tail, sprite.svg
+assets/      gate.js, the members' gate
 scripts/
   pair_theme/build.py   the builder: partials + a site's pages/ -> static pages
   a11y_check.js         axe plus per-glyph pixel contrast over photographs
@@ -41,6 +42,28 @@ know about the site:
 
 `tagline` and `related_links` are optional; omit them and the markup they fill
 is simply absent.
+
+### Added in v1.1.0 (all optional)
+
+| key | what it does |
+| --- | --- |
+| `logo` | `{"sprite", "id", "width", "height"}`. Switches the header to the kit's **With Logo** layout: the unit's logo takes the site title's place, the academic mark moves right on the same plane, the two are never locked up. `sprite` is a file in the site holding one `<symbol>`; its text uses `var(--logo-text)`, which the site sets. The logo must be approved by Public Affairs and Communications. |
+| `home` | Where the site title and the footer name link. `"../"` for a site that lives under PAIR's (`fcn`, `michiana-manufacturing`). |
+| `gate` | `true` loads `gate.js` (the members' gate, in `assets/`) before `app.js` and copies it to the site root. One session key for every gated site. |
+
+Front matter can add `nav_current`, `head` and `body_start`. `Site.frame(name,
+fm, body)` returns a whole page, so a repository with its own build (fcn,
+michiana-manufacturing) frames its pages in the same chrome:
+
+```python
+sys.path.insert(0, os.path.join(THEME, "scripts"))
+from pair_theme.build import Site
+site = Site(ROOT, THEME)
+html = site.frame("index.html", {"title": ..., "description": ...}, main_html)
+```
+
+v1.1.0 rebuilds `correll` and `web` (without the new keys) byte-identically to
+v1.0.0.
 
 ## How a site consumes it
 
